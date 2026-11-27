@@ -23,6 +23,11 @@ namespace Ja2.Editor
 		/// Directory name where the atlases are stored.
 		/// </summary>
 		public const string AtlasDir = "atlas";
+
+		/// <summary>
+		/// JA2 FontShadow shader GUID.
+		/// </summary>
+		private static readonly GUID Ja2FontShadowShaderGuid = new GUID("97b3f58d4e0ea9f4b9cfc23a5f97f5ad");
 #endregion
 
 #region Enums
@@ -369,26 +374,35 @@ namespace Ja2.Editor
 
 				font_asset.faceInfo = face_info;
 
-				// Material
-				Shader shader = Shader.Find("Ja2/FontShadow");
-				var material = new Material(shader)
-				{
-					name = asset_file_name + " Font Material"
-				};
-				material.SetTexture(ShaderUtilities.ID_MainTex,
-					texture_atlas
-				);
-				// No SDF spread for raw bitmap
-				material.SetFloat(ShaderUtilities.ID_GradientScale,
-					1
-				);
-				// Assign the palette texture to the font material
-				material.SetTexture(
-					Shader.PropertyToID("_FontPaletteTex"),
-					palette_texture_asset
-				);
+				// The shader
+				Context.DependsOnArtifact(Ja2FontShadowShaderGuid);
 
-				font_asset.material = material;
+				// Try to import the shader first
+				var shader = AssetDatabase.LoadAssetByGUID<Shader>(Ja2FontShadowShaderGuid);
+
+				// Only if shader exist, create the material
+				if(shader != null)
+				{
+					// Material
+					var material = new Material(shader)
+					{
+						name = asset_file_name + " Font Material"
+					};
+					material.SetTexture(ShaderUtilities.ID_MainTex,
+						texture_atlas
+					);
+					// No SDF spread for raw bitmap
+					material.SetFloat(ShaderUtilities.ID_GradientScale,
+						1
+					);
+					// Assign the palette texture to the font material
+					material.SetTexture(
+						Shader.PropertyToID("_FontPaletteTex"),
+						palette_texture_asset
+					);
+
+					font_asset.material = material;
+				}
 
 				// Glyph + character tables
 				var glyph_table = new List<Glyph>();
@@ -482,9 +496,12 @@ namespace Ja2.Editor
 				);
 
 				// Font material asset
-				Context.AddObjectToAsset(material.name,
-					material
-				);
+				if(font_asset.material != null)
+				{
+					Context.AddObjectToAsset(font_asset.material.name,
+						font_asset.material
+					);
+				}
 
 				// Paletter asset
 				Context.AddObjectToAsset(palette_asset.name,
