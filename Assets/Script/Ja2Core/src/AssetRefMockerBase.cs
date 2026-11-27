@@ -125,6 +125,9 @@ namespace Ja2
 				m_AssetRefs[i] = asset_ref;
 			}
 
+			// Need to mark the current component to track the changes, otherwise they wouldn't be saved
+			UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(this);
+
 			// Reset all assets
 			ResetAssets();
 		}

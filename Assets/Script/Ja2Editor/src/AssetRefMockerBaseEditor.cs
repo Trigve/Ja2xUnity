@@ -69,6 +69,8 @@ namespace Ja2.Editor
 			var mocker_component = (AssetRefMockerBase)serializedObject.targetObject;
 
 			mocker_component.GatherAssets();
+
+			serializedObject.ApplyModifiedProperties();
 		}
 
 		/// <summary>
