@@ -127,7 +127,8 @@ namespace Ja2
 		/// <inheritdoc/>
 		public void OnAfterDeserialize()
 		{
-			m_MainAssetPath = m_AssetPath;
+			// \FIXME Could happen sometimes that the value is null
+			m_MainAssetPath = m_AssetPath ?? string.Empty;
 			m_SubAssetName = string.Empty;
 
 			// Find if the asset is sub-asset
