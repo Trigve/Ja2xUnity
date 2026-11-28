@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using TMPro;
 
 using UnityEditor;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -81,7 +82,7 @@ namespace Ja2.Editor
 				{
 					font_path
 				}
-			).Select(Guid => AssetDatabase.GUIDToAssetPath(Guid));
+			).AsValueEnumerable().Select(Guid => AssetDatabase.GUIDToAssetPath(Guid));
 
 			// Dictionary for the font classes
 			var font_class_dict = new Dictionary<string, AssetFontClass>();

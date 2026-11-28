@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -29,6 +30,7 @@ namespace Ja2
 		/// Key codes for keyboard.
 		/// </summary>
 		private static readonly KeyCode[] KeyCodes = Enum.GetValues(typeof(KeyCode))
+			.AsValueEnumerable()
 			.Cast<KeyCode>()
 			// Ignore mouse, joystick
 			.Where(Key => (int)Key < (int)KeyCode.Mouse0)
@@ -46,7 +48,7 @@ namespace Ja2
 		/// Table is used to track which of the keys is up or down at any one time. This is used while polling the interface. TRUE = Pressed, FALSE = Not Pressed.
 		/// </summary>
 		[HistoricName("gfKeyState")]
-		private readonly bool[] m_KeyState = new bool[Enum.GetValues(typeof(KeyCode)).Cast<int>().Max()];
+		private readonly bool[] m_KeyState = new bool[Enum.GetValues(typeof(KeyCode)).AsValueEnumerable().Cast<int>().Max()];
 
 		/// <summary>
 		/// Event queue.

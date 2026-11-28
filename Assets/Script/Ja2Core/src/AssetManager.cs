@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using UnityEngine;
 using UnityEngine.U2D;
@@ -9,6 +8,8 @@ using UnityEngine.U2D;
 using TMPro;
 
 using Cysharp.Threading.Tasks;
+
+using ZLinq;
 
 using Object = UnityEngine.Object;
 
@@ -104,14 +105,14 @@ namespace Ja2
 				else
 				{
 					// Traverse all the loaded bundles and find by path
-					bundle_data = m_Bundles.Where(It => It.m_Paths.ContainsKey(AssetPath.assetPathMain)).Cast<BundleData?>().FirstOrDefault();
+					bundle_data = m_Bundles.AsValueEnumerable().Where(It => It.m_Paths.ContainsKey(AssetPath.assetPathMain)).Cast<BundleData?>().FirstOrDefault();
 				}
 
 				// Bundle found
 				if(bundle_data.HasValue)
 				{
 					// Find if the bundle is loaded already
-					AssetBundle? bundle = m_LoadedBundles.Where(It => It.m_BundleId == bundle_data.Value.m_BundleInfo.bundleId).Cast<BundleState?>().FirstOrDefault()?.m_Bundle;
+					AssetBundle? bundle = m_LoadedBundles.AsValueEnumerable().Where(It => It.m_BundleId == bundle_data.Value.m_BundleInfo.bundleId).Cast<BundleState?>().FirstOrDefault()?.m_Bundle;
 
 
 					// Not loaded yet
@@ -130,7 +131,7 @@ namespace Ja2
 			}
 
 			// Try to cast to the right type
-			foreach(Object it_obj in all_objs_loaded.Where(Obj => Obj != null))
+			foreach(Object it_obj in all_objs_loaded.AsValueEnumerable().Where(Obj => Obj != null))
 			{
 				// Sub-asset
 				if(AssetPath.hasSubAsset)
@@ -238,14 +239,14 @@ namespace Ja2
 				else
 				{
 					// Traverse all the loaded bundles and find by path
-					bundle_data = m_Bundles.Where(It => It.m_Paths.ContainsKey(AssetPath.assetPathMain)).Cast<BundleData?>().FirstOrDefault();
+					bundle_data = m_Bundles.AsValueEnumerable().Where(It => It.m_Paths.ContainsKey(AssetPath.assetPathMain)).Cast<BundleData?>().FirstOrDefault();
 				}
 
 				// Bundle found
 				if(bundle_data.HasValue)
 				{
 					// Find if the bundle is loaded already
-					AssetBundle? bundle = m_LoadedBundles.Where(It => It.m_BundleId == bundle_data.Value.m_BundleInfo.bundleId).Cast<BundleState?>().FirstOrDefault()?.m_Bundle;
+					AssetBundle? bundle = m_LoadedBundles.AsValueEnumerable().Where(It => It.m_BundleId == bundle_data.Value.m_BundleInfo.bundleId).Cast<BundleState?>().FirstOrDefault()?.m_Bundle;
 
 
 					// Not loaded yet
@@ -264,7 +265,7 @@ namespace Ja2
 			}
 
 			// Try to cast to the right type
-			foreach(Object it_obj in all_objs_loaded.Where(Obj => Obj != null))
+			foreach(Object it_obj in all_objs_loaded.AsValueEnumerable().Where(Obj => Obj != null))
 			{
 				// Sub-asset
 				if(AssetPath.hasSubAsset)

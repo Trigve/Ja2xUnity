@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Threading;
 
 using UnityEngine;
+
+using ZLinq;
 
 using TMPro;
 
@@ -235,7 +236,7 @@ namespace Ja2
 			}
 
 			// No nodes or the last node position exceeded the space between the two nodes
-			if(m_NodesShown.Count == 0 || m_NodesShown.Last().SpaceDiffY(m_PositionStart!) > m_SpaceForNextNodeRead)
+			if(m_NodesShown.Count == 0 || m_NodesShown.AsValueEnumerable().Last().SpaceDiffY(m_PositionStart!) > m_SpaceForNextNodeRead)
 			{
 				var process_next_node = true;
 

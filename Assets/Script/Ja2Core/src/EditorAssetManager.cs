@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 using Object = UnityEngine.Object;
 
@@ -58,16 +59,16 @@ namespace Ja2
 
 				// Find by the bundle ID
 				var bundles_found = bundle_id.HasValue ?
-					m_AssetsBundleDesc.Where(It => It.bundleDesc.bundleId == bundle_id.Value) :
+					m_AssetsBundleDesc.AsValueEnumerable().Where(It => It.bundleDesc.bundleId == bundle_id.Value) :
 					// Otherwise, use bundle name
-					m_AssetsBundleDesc.Where(It => It.bundleDesc.fileName == AssetPath.bundle)
+					m_AssetsBundleDesc.AsValueEnumerable().Where(It => It.bundleDesc.fileName == AssetPath.bundle)
 				;
 
 				foreach((string path, AssetBundleDesc bundleDesc) it in bundles_found)
 				{
 					// Is the sub-asset
 					if(AssetPath.hasSubAsset)
-						ret = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(it.path + "/" + AssetPath.assetPathMain).First(Item => Item.name == AssetPath.subAssetName && (Item.GetType() == AssetType || AssetType is null))!;
+						ret = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(it.path + "/" + AssetPath.assetPathMain).AsValueEnumerable().First(Item => Item.name == AssetPath.subAssetName && (Item.GetType() == AssetType || AssetType is null))!;
 					// Main asset
 					else
 					{
@@ -113,7 +114,7 @@ namespace Ja2
 				sub_asset = Asset.name;
 
 			// Traverse all the bundle desc
-			foreach((string path, AssetBundleDesc bundleDesc) it in m_AssetsBundleDesc.Where(Value => asset_path.Contains(Value.path)))
+			foreach((string path, AssetBundleDesc bundleDesc) it in m_AssetsBundleDesc.AsValueEnumerable().Where(Value => asset_path.Contains(Value.path)))
 			{
 				ret = new AssetRef(
 					UtilsPath.NormalizePath(
@@ -139,7 +140,7 @@ namespace Ja2
 			m_AssetsBundleDesc.Clear();
 
 			// Read all the asset bundle descriptors
-			foreach(AssetBundleDesc? it in UnityEditor.AssetDatabase.FindAssets(string.Format("t:{0}", nameof(AssetBundleDesc))).Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(UnityEditor.AssetDatabase.LoadAssetAtPath<AssetBundleDesc>))
+			foreach(AssetBundleDesc? it in UnityEditor.AssetDatabase.FindAssets(string.Format("t:{0}", nameof(AssetBundleDesc))).AsValueEnumerable().Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(UnityEditor.AssetDatabase.LoadAssetAtPath<AssetBundleDesc>))
 			{
 				m_AssetsBundleDesc.Add(
 					(UtilsPath.NormalizePath(Path.GetDirectoryName(UnityEditor.AssetDatabase.GetAssetPath(it))!), it)

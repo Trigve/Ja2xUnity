@@ -1,7 +1,8 @@
 using System;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -33,7 +34,7 @@ namespace Ja2.Editor
 			);
 
 			// Traverse each texture, the largest textures first
-			foreach((Texture2D Texture, int Index) it in Textures.Select((Texture, Index) => (Texture, Index)).OrderByDescending(Value => Value.Texture.width * Value.Texture.height))
+			foreach((Texture2D Texture, int Index) it in Textures.AsValueEnumerable().Select((Texture, Index) => (Texture, Index)).OrderByDescending(Value => Value.Texture.width * Value.Texture.height))
 			{
 				// Traverse from root node to the first valid child
 				Node? node = root.Insert(it.Texture,

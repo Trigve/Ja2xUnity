@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -18,7 +19,7 @@ namespace Ja2.Editor
 		public static string Decrypt(string Data)
 		{
 			return string.Concat(
-				Data
+				Data.AsValueEnumerable()
 					.TakeWhile(Value => Value != '\0')
 					.Select(Value => Value > 33 ? (char)(Value - 1) : Value)
 			);

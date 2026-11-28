@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using UnityEditor;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -99,7 +100,7 @@ namespace Ja2.Editor
 			List<AssetBundleDef> dir_to_search = new();
 
 			// Only enabled
-			foreach(AssetBundleInput it in m_AssetBundleInput.Where(Input => Input.isEnabled))
+			foreach(AssetBundleInput it in m_AssetBundleInput.AsValueEnumerable().Where(Input => Input.isEnabled))
 			{
 				dir_to_search.Add(
 					new AssetBundleDef()
@@ -246,7 +247,7 @@ namespace Ja2.Editor
 				m_OutputPath = he_cfg.bundleExportDir;
 
 				// Find all the bundle descriptors
-				foreach(AssetBundleDesc it in AssetDatabase.FindAssets(string.Format("t:{0}", nameof(AssetBundleDesc))).Select(Item => AssetDatabase.LoadAssetByGUID<AssetBundleDesc>(new GUID(Item))))
+				foreach(AssetBundleDesc it in AssetDatabase.FindAssets(string.Format("t:{0}", nameof(AssetBundleDesc))).AsValueEnumerable().Select(Item => AssetDatabase.LoadAssetByGUID<AssetBundleDesc>(new GUID(Item))))
 				{
 					// Find the path, where is the descriptor located
 					m_AssetBundleInput.Add(
@@ -311,7 +312,7 @@ namespace Ja2.Editor
 				EditorStyles.boldLabel
 			);
 			m_SelectedTargetIndex = EditorGUILayout.Popup(m_SelectedTargetIndex,
-				TargetValues.Select(Value => Value.name).ToArray()
+				TargetValues.AsValueEnumerable().Select(Value => Value.name).ToArray()
 			);
 
 			EditorGUILayout.Space();
@@ -332,7 +333,7 @@ namespace Ja2.Editor
 					EditorStyles.boldLabel
 				);
 				m_SelectedCompressionIndex = EditorGUILayout.Popup(m_SelectedCompressionIndex,
-					CompressionValues.Select(Value => Value.name).ToArray()
+					CompressionValues.AsValueEnumerable().Select(Value => Value.name).ToArray()
 				);
 			}
 

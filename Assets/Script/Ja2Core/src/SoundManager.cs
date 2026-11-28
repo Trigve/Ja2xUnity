@@ -1,9 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Audio;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -117,7 +118,7 @@ namespace Ja2
 		public void AddMusicSource(AudioSource Source, bool RestartIfPlaying = false)
 		{
 			// Find if the same audio source exists
-			AudioSource? audio_source = m_MusicAudioSources!.FirstOrDefault(Value => Value.clip == Source.clip);
+			AudioSource? audio_source = m_MusicAudioSources!.AsValueEnumerable().FirstOrDefault(Value => Value.clip == Source.clip);
 
 			// Exist
 			if(audio_source != null)

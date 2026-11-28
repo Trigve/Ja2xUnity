@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Threading;
 
 using UnityEngine;
@@ -7,6 +6,8 @@ using Aspid.Collections.Observable;
 using Aspid.MVVM;
 
 using Cysharp.Threading.Tasks;
+
+using ZLinq;
 
 namespace Ja2.UI.ViewModel
 {
@@ -55,7 +56,7 @@ namespace Ja2.UI.ViewModel
 					// Generate the text from options that need to be set
 					dialog.m_Dialog.text = string.Format("At least one of the {0} option must be set.",
 						string.Join(", ",
-							options_problem.m_OptionsNeeded.Select(Option => '"' + m_GameSettings[Option].optionData.m_Text + '"')
+							options_problem.m_OptionsNeeded.AsValueEnumerable().Select(Option => '"' + m_GameSettings[Option].optionData.m_Text + '"')
 						)
 					);
 
@@ -83,7 +84,7 @@ namespace Ja2.UI.ViewModel
 			m_MessageDialogPrefab = MessageDialogPrefab;
 
 			// Only items, which should be shown and are supported (bool values for now)
-			foreach(ViewModelPreferencesItem it in Settings.options.Where(Item => (Item.optionData.m_Flags & GameSettingOptionData.OptionFlag.ShowInSettings) != 0 && Item.optionData.m_ValueType == GameSettingOptionData.ValueType.Boolean).Select(Item => new ViewModelPreferencesItem(Settings, Item)))
+			foreach(ViewModelPreferencesItem it in Settings.options.AsValueEnumerable().Where(Item => (Item.optionData.m_Flags & GameSettingOptionData.OptionFlag.ShowInSettings) != 0 && Item.optionData.m_ValueType == GameSettingOptionData.ValueType.Boolean).Select(Item => new ViewModelPreferencesItem(Settings, Item)))
 			{
 				it.eventOptionChanged += async (Sender, Event) => await OnOptionChanged(Sender, Event);
 

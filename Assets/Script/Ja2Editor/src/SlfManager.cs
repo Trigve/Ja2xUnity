@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using UnityEngine.Assertions;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -120,7 +121,7 @@ namespace Ja2.Editor
 		private static string ReadString(IEnumerable<byte> Buffer)
 		{
 			return System.Text.Encoding.ASCII.GetString(
-				Buffer.TakeWhile(Value => Value != 0).ToArray()
+				Buffer.AsValueEnumerable().TakeWhile(Value => Value != 0).ToArray()
 			);
 		}
 #endregion

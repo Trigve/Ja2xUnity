@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -150,7 +151,7 @@ namespace Ja2
 			foreach(GameSettingOptionGroup it in m_GameSettingsAsset.GetOptionsNeededGroup(Option))
 			{
 				// If there is no option set in the given group, it is error
-				if(!it.m_OptionsNeeded.Any(OptionOther => OptionOther != Option && GetValue<bool>(OptionOther)))
+				if(!it.m_OptionsNeeded.AsValueEnumerable().Any(OptionOther => OptionOther != Option && GetValue<bool>(OptionOther)))
 					return it;
 			}
 

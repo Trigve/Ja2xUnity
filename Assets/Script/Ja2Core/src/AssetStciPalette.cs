@@ -1,7 +1,8 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -41,7 +42,7 @@ namespace Ja2
 		{
 			var ret = CreateInstance<AssetStciPalette>();
 			ret.name = "Palette";
-			ret.m_Colors = Colors.ToArray();
+			ret.m_Colors = Colors.AsValueEnumerable().ToArray();
 
 			return ret;
 		}

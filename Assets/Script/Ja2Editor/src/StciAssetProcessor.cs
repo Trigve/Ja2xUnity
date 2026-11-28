@@ -1,10 +1,11 @@
 using System.IO;
-using System.Linq;
 
 using UnityEngine;
 
 using UnityEditor;
 using UnityEditor.U2D;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -116,7 +117,7 @@ namespace Ja2.Editor
 						string asset_file_name = Path.GetFileName(it);
 
 						// Load all the texture sub-assets
-						var textures = AssetDatabase.LoadAllAssetRepresentationsAtPath(it).OfType<Texture2D>().ToArray();
+						var textures = AssetDatabase.LoadAllAssetRepresentationsAtPath(it).AsValueEnumerable().OfType<Texture2D>().ToArray();
 
 						for(var i = 0; i < textures.Length; ++i)
 						{

@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2.Editor
 {
@@ -27,7 +28,7 @@ namespace Ja2.Editor
 		/// <returns><see cref="ImportDataSection"/> instance if found. Otherwise, null.</returns>
 		public ImportDataSection? FindSection(string SectionName)
 		{
-			return m_Sections.FirstOrDefault(Section => Section.folderName == SectionName);
+			return m_Sections.AsValueEnumerable().FirstOrDefault(Section => Section.folderName == SectionName);
 		}
 #endregion
 
@@ -95,7 +96,7 @@ namespace Ja2.Editor
 		/// <returns><see cref="ImportDataFile"/> instance if found. Otherwise, null.</returns>
 		public ImportDataFile? FindFile(string FileName)
 		{
-			return m_FileSettngs.FirstOrDefault(File => File.fileName == FileName);
+			return m_FileSettngs.AsValueEnumerable().FirstOrDefault(File => File.fileName == FileName);
 		}
 #endregion
 	}

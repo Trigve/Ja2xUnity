@@ -1,7 +1,8 @@
 using System;
-using System.Linq;
 
 using UnityEngine.Video;
+
+using ZLinq;
 
 using Object = UnityEngine.Object;
 
@@ -38,7 +39,7 @@ namespace Ja2.UI
 		protected override AssetMockData DoGatherAssets()
 		{
 			AssetMockData asset_mock = new (
-				m_Component!.videoClips.Cast<Object?>().ToArray()
+				m_Component!.videoClips.AsValueEnumerable().Cast<Object?>().ToArray()
 			);
 
 			// Reset the original asset

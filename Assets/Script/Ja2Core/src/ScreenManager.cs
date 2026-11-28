@@ -1,12 +1,13 @@
 using System;
-using System.Linq;
 using System.Threading;
-
-using Cysharp.Threading.Tasks;
 
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.SceneManagement;
+
+using Cysharp.Threading.Tasks;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -68,6 +69,7 @@ namespace Ja2
 					nameof(GameScreen)
 				)
 			)
+			.AsValueEnumerable()
 			.Select(Guid => UnityEditor.AssetDatabase.LoadAssetByGUID<GameScreen>(Guid))
 			// Only find the one with the given name
 			.FirstOrDefault(Asset => Asset != null && Asset.name == SceneName)

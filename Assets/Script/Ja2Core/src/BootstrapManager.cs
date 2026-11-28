@@ -1,9 +1,10 @@
 using System;
 using System.IO;
-using System.Linq;
 
 using UnityEngine;
 using UnityEngine.Assertions;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -141,7 +142,7 @@ namespace Ja2
 		private void ProcessJa2CommandLineBeforeInitialization()
 		{
 			// Get all arguments
-			foreach(string token_upper in Environment.GetCommandLineArgs().Select(Token => Token.ToUpperInvariant()))
+			foreach(string token_upper in Environment.GetCommandLineArgs().AsValueEnumerable().Select(Token => Token.ToUpperInvariant()))
 			{
 				// "NO SOUND" option
 				if(token_upper == "/NOSOUND")

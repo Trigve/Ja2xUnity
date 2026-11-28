@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
+
+using ZLinq;
 
 namespace Ja2
 {
@@ -47,7 +48,7 @@ namespace Ja2
 			foreach(GameSettingOptionGroup it in m_OptionsNeededGroup)
 			{
 				// If option is in the given group, returns it
-				if(it.m_OptionsNeeded.Contains(Option))
+				if(it.m_OptionsNeeded.AsValueEnumerable().Contains(Option))
 					yield return it;
 			}
 		}
