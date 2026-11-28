@@ -61,4 +61,4 @@ created and various other options. You must also set the player options in proje
 Copy the generated `*.bundle` files to the `StreamingAssets` dir of the player and game now should run with the
 assets from the asset bundles. You could download the current version of the player from the releases.
 
-Dev blog: [https://ja2-3d.blogspot.com/](https://ja2-3d.blogspot.com/)
+Dev blog: [https://dev.to/trigves/series/47497](https://dev.to/trigves/series/47497)
