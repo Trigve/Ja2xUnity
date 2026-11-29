@@ -16,6 +16,12 @@ namespace Ja2.UI
 		/// </summary>
 		[SerializeField]
 		private Canvas m_Canvas = null!;
+
+		/// <summary>
+		/// Default prefab for the message dialog.
+		/// </summary>
+		[SerializeField]
+		private GameObject m_DefaultMessageDialogPrefab = null!;
 #endregion
 
 #region Fields
@@ -31,8 +37,11 @@ namespace Ja2.UI
 		/// </summary>
 		/// <param name="DialogPrefab">Dialog prefab.</param>
 		/// <returns></returns>
-		public DialogHandle CreateMessageDialog(GameObject DialogPrefab)
+		public DialogHandle CreateMessageDialog(GameObject? DialogPrefab = null)
 		{
+			if(DialogPrefab == null)
+				DialogPrefab = m_DefaultMessageDialogPrefab;
+
 			// Instantiate the dialog
 			GameObject dialog_go = Instantiate(DialogPrefab,
 				m_Canvas.transform
