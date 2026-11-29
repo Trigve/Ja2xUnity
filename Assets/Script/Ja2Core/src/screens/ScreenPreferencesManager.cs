@@ -25,12 +25,6 @@ namespace Ja2
 		private UI.View.ViewPreferencesAllItems? m_PreferencesItemsView;
 
 		/// <summary>
-		/// Prefab for the message dialog.
-		/// </summary>
-		[SerializeField]
-		private GameObject? m_MessageDialogPrefab;
-
-		/// <summary>
 		/// Main menu screen.
 		/// </summary>
 		[SerializeField]
@@ -64,15 +58,12 @@ namespace Ja2
 			// UI initalization
 			m_GameSettingsView!.Initialize(
 				new UI.ViewModel.ViewModelPreferences(m_ModelPreferences,
-					m_MessageDialogPrefab!,
 					m_AudioPreviewService
 				)
 			);
 			//
 			m_PreferencesItemsView!.Initialize(
-				new UI.ViewModel.ViewModelPreferencesAllItems(m_ModelPreferences.gameSettings,
-					m_MessageDialogPrefab!
-				)
+				new UI.ViewModel.ViewModelPreferencesAllItems(m_ModelPreferences.gameSettings)
 			);
 		}
 #endregion

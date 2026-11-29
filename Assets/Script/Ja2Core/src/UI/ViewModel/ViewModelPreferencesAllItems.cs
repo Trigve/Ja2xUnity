@@ -1,7 +1,5 @@
 using System.Threading;
 
-using UnityEngine;
-
 using Aspid.Collections.Observable;
 using Aspid.MVVM;
 
@@ -28,11 +26,6 @@ namespace Ja2.UI.ViewModel
 		/// Game settings used.
 		/// </summary>
 		private readonly GameSettings m_GameSettings;
-
-		/// <summary>
-		/// Message dialog prefab.
-		/// </summary>
-		private readonly GameObject m_MessageDialogPrefab;
 #endregion
 
 #region Slots
@@ -51,7 +44,7 @@ namespace Ja2.UI.ViewModel
 				if(options_problem is not null)
 				{
 					// Show the dialog
-					DialogHandle dialog = BootstrapManager.instance.dialogManager.CreateMessageDialog(m_MessageDialogPrefab);
+					DialogHandle dialog = BootstrapManager.instance.dialogManager.CreateMessageDialog();
 
 					// Generate the text from options that need to be set
 					dialog.m_Dialog.text = string.Format("At least one of the {0} option must be set.",
@@ -76,12 +69,10 @@ namespace Ja2.UI.ViewModel
 		/// Constructor.
 		/// </summary>
 		/// <param name="Settings">Game settings.</param>
-		/// <param name="MessageDialogPrefab">Message dialog prefab.</param>
-		internal ViewModelPreferencesAllItems(GameSettings Settings, GameObject MessageDialogPrefab)
+		internal ViewModelPreferencesAllItems(GameSettings Settings)
 		{
 			m_Items = new ObservableList<ViewModelPreferencesItem>();
 			m_GameSettings = Settings;
-			m_MessageDialogPrefab = MessageDialogPrefab;
 
 			// Only items, which should be shown and are supported (bool values for now)
 			foreach(ViewModelPreferencesItem it in Settings.options.AsValueEnumerable().Where(Item => (Item.optionData.m_Flags & GameSettingOptionData.OptionFlag.ShowInSettings) != 0 && Item.optionData.m_ValueType == GameSettingOptionData.ValueType.Boolean).Select(Item => new ViewModelPreferencesItem(Settings, Item)))

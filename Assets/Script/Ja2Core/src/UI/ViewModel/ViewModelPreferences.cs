@@ -1,8 +1,6 @@
 using System;
 using System.Threading;
 
-using UnityEngine;
-
 using Aspid.MVVM;
 
 using Cysharp.Threading.Tasks;
@@ -78,11 +76,6 @@ namespace Ja2.UI.ViewModel
 		private readonly Models.ModelPreferences m_Model;
 
 		/// <summary>
-		/// Message dialog prefab.
-		/// </summary>
-		private readonly GameObject m_MessageDialogPrefab;
-
-		/// <summary>
 		/// Audio preview service.
 		/// </summary>
 		private readonly AudioPreviewService m_AudioPreviewService;
@@ -155,7 +148,7 @@ namespace Ja2.UI.ViewModel
 			DialogManager dialog_manager = BootstrapManager.instance.dialogManager;
 
 			// Create the dialog
-			DialogHandle dialog = dialog_manager.CreateMessageDialog(m_MessageDialogPrefab);
+			DialogHandle dialog = dialog_manager.CreateMessageDialog();
 			// \FIXME Text shouldn't be hardoced
 			dialog.m_Dialog.text = "Quit game and return to the main menu?";
 
@@ -204,12 +197,10 @@ namespace Ja2.UI.ViewModel
 		/// Constructor.
 		/// </summary>
 		/// <param name="Model">Model used.</param>
-		/// <param name="MessageDialogPrefab">Message dialog prefab.</param>
 		/// <param name="PreviewService">Audio preview service.</param>
-		public ViewModelPreferences(Models.ModelPreferences Model, GameObject MessageDialogPrefab, AudioPreviewService PreviewService)
+		public ViewModelPreferences(Models.ModelPreferences Model, AudioPreviewService PreviewService)
 		{
 			m_Model = Model;
-			m_MessageDialogPrefab = MessageDialogPrefab;
 			m_AudioPreviewService = PreviewService;
 
 			// Initial values
