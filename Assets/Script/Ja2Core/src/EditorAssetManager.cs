@@ -45,7 +45,7 @@ namespace Ja2
 			Object? ret = null;
 
 			// Load the config
-			var he_cfg = SettingsDev.instance;
+			SettingsDev he_cfg = SettingsDev.instance;
 
 			// If using asset bundles
 			if(he_cfg.useAssetBundles)
