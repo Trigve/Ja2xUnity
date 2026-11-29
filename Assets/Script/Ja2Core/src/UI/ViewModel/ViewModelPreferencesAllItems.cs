@@ -48,9 +48,7 @@ namespace Ja2.UI.ViewModel
 
 					// Generate the text from options that need to be set
 					dialog.m_Dialog.text = string.Format("At least one of the {0} option must be set.",
-						string.Join(", ",
-							options_problem.m_OptionsNeeded.AsValueEnumerable().Select(Option => '"' + m_GameSettings[Option].optionData.m_Text + '"')
-						)
+							options_problem.m_OptionsNeeded.AsValueEnumerable().Select(Option => '"' + m_GameSettings[Option].optionData.m_Text + '"').JoinToString(", ")
 					);
 
 					await dialog.m_Dialog.ShowAsync(MessageDialogComponent.ButtonType.ButtonOk,
