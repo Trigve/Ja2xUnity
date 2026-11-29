@@ -14,7 +14,7 @@ namespace Ja2
 		/// Game state.
 		/// </summary>
 		[SerializeField]
-		protected GameState m_GameState = null!;
+		protected GameStateServiceProvider m_GameState = null!;
 #endregion
 
 #region Messages

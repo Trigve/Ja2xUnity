@@ -17,7 +17,7 @@ namespace Ja2.UI
 		/// Game state.
 		/// </summary>
 		[SerializeField]
-		private GameState m_GameState = null!;
+		private GameStateServiceProvider m_GameState = null!;
 
 		/// <summary>
 		/// Delay, after which the fast help popup should be displayed.

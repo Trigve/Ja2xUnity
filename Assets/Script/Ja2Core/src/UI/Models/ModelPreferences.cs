@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 
 namespace Ja2.UI.Models
 {
@@ -11,7 +12,7 @@ namespace Ja2.UI.Models
 		/// <summary>
 		/// Game state instance.
 		/// </summary>
-		private readonly GameState m_GameState;
+		private readonly GameStateServiceProvider m_GameState;
 
 		/// <summary>
 		/// Screen which gets loaded on quit.
@@ -83,7 +84,24 @@ namespace Ja2.UI.Models
 		{
 			// Save the game settings
 			m_GameState.gameSettings = gameSettings;
-			m_GameState.SaveSettings();
+
+			// Be sure that path exist
+			Directory.CreateDirectory(
+				Directory.GetParent(Ja2Settings.settingsPath)!.FullName
+			);
+
+			var ini_file = new IniFile();
+
+			// Save to the INI
+			gameSettings.Save(ini_file);
+
+			// Save to the file
+			using var file_writer = new StreamWriter(
+				new FileStream(Ja2Settings.settingsPath,
+					FileMode.Create
+				)
+			);
+			ini_file.Write(file_writer);
 
 			eventDone?.Invoke(this,
 				EventArgs.Empty
@@ -110,7 +128,7 @@ namespace Ja2.UI.Models
 		/// </summary>
 		/// <param name="State">Game state.</param>
 		/// <param name="Quitcreen">Quitting screen.</param>
-		public ModelPreferences(GameState State, GameScreen Quitcreen)
+		public ModelPreferences(GameStateServiceProvider State, GameScreen Quitcreen)
 		{
 			m_GameState = State;
 			m_Quitcreen = Quitcreen;

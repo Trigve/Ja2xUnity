@@ -35,7 +35,7 @@ namespace Ja2
 		/// Game state.
 		/// </summary>
 		[SerializeField]
-		private GameState? m_GameState;
+		private GameStateServiceProvider? m_GameState;
 
 		/// <summary>
 		/// Main audio mixer used.

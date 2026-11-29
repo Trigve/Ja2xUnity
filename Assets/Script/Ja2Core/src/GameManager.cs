@@ -12,7 +12,7 @@ namespace Ja2
 		/// Game state singleton.
 		/// </summary>
 		[SerializeField]
-		private GameState m_GameState = null!;
+		private GameStateServiceProvider m_GameState = null!;
 #endregion
 
 #region Messages

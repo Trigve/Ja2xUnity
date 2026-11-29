@@ -13,7 +13,7 @@ namespace Ja2
 		/// Game state.
 		/// </summary>
 		[SerializeField]
-		private GameState m_GameState = null!;
+		private GameStateServiceProvider m_GameState = null!;
 
 		/// <summary>
 		/// Intro screen to run.

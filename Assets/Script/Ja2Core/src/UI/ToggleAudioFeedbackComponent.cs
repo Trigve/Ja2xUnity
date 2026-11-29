@@ -15,7 +15,7 @@ namespace Ja2.UI
 		/// Game state.
 		/// </summary>
 		[SerializeField]
-		private GameState m_GameState = null!;
+		private GameStateServiceProvider m_GameState = null!;
 
 		/// <summary>
 		/// Audio clip played on checked value.
