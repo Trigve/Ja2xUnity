@@ -15,12 +15,19 @@ namespace Ja2.UI.ViewModel
 	[ViewModel]
 	public sealed partial class ViewModelPreferencesAllItems
 	{
-#region Fields
+#region Fields View
 		/// <summary>
 		/// All the items.
 		/// </summary>
 		[OneTimeBind]
 		private readonly ObservableList<ViewModelPreferencesItem>? m_Items;
+#endregion
+
+#region Fields
+		/// <summary>
+		/// Game state.
+		/// </summary>
+		private readonly GameStateServiceProvider m_GameState;
 
 		/// <summary>
 		/// Game settings used.
@@ -44,7 +51,7 @@ namespace Ja2.UI.ViewModel
 				if(options_problem is not null)
 				{
 					// Show the dialog
-					DialogHandle dialog = BootstrapManager.instance.dialogManager.CreateMessageDialog();
+					DialogHandle dialog = m_GameState.bootstrapManager!.dialogManager.CreateMessageDialog();
 
 					// Generate the text from options that need to be set
 					dialog.m_Dialog.text = string.Format("At least one of the {0} option must be set.",
@@ -66,9 +73,11 @@ namespace Ja2.UI.ViewModel
 		/// <summary>
 		/// Constructor.
 		/// </summary>
+		/// <param name="GameState">Game state.</param>
 		/// <param name="Settings">Game settings.</param>
-		internal ViewModelPreferencesAllItems(GameSettings Settings)
+		internal ViewModelPreferencesAllItems(GameStateServiceProvider GameState, GameSettings Settings)
 		{
+			m_GameState = GameState;
 			m_Items = new ObservableList<ViewModelPreferencesItem>();
 			m_GameSettings = Settings;
 

@@ -60,7 +60,7 @@ namespace Ja2
 		public void Awake()
 		{
 			// Register the mocker
-			BootstrapManager.instance.assetRefMockerManager!.RegisterAssetRefMocker(this);
+			GameStateServiceProvider.instance!.bootstrapManager!.assetRefMockerManager!.RegisterAssetRefMocker(this);
 
 			DoAwake();
 		}

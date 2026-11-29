@@ -62,6 +62,11 @@ namespace Ja2
 		public Camera? activeCamera => m_GameStateImpl.activeCamera;
 
 		/// <summary>
+		/// Registered bootstrap manager.
+		/// </summary>
+		public IBootstrapManager? bootstrapManager { get; set; }
+
+		/// <summary>
 		/// Game settings.
 		/// </summary>
 		internal GameSettings gameSettings
@@ -171,6 +176,7 @@ namespace Ja2
 		protected override void DoDeinitialize()
 		{
 			m_GameStateImpl.Deinitialize();
+			bootstrapManager = null;
 
 			eventStart = null;
 			eventUpdate = null;

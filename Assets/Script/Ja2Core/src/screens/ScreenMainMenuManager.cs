@@ -45,10 +45,10 @@ namespace Ja2
 			);
 
 			// Load all the assets
-			BootstrapManager.instance.assetRefMockerManager!.StopBatchMode(true);
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(true);
 
 			// Start the main menu music, if not already started
-			BootstrapManager.instance.soundManager.AddMusicSource(m_Music!);
+			m_GameState.bootstrapManager!.soundManager.AddMusicSource(m_Music!);
 		}
 
 		public void Update()
@@ -116,7 +116,7 @@ namespace Ja2
 		/// <inheritdoc/>
 		protected override void DoAwake()
 		{
-			BootstrapManager.instance.assetRefMockerManager!.StartBatchMode();
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StartBatchMode();
 		}
 
 		/// <inheritdoc/>

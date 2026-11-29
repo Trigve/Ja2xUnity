@@ -122,7 +122,7 @@ namespace Ja2.UI
 						m_IsShown = true;
 
 						// Instantiate the fast help
-						var fast_help = BootstrapManager.instance.fastHelpTextManager!.GetGameObject(this,
+						var fast_help = m_GameState.bootstrapManager!.fastHelpTextManager!.GetGameObject(this,
 							m_FontBasic!
 						).GetComponent<FastHelpTextRendererComponent>();
 						fast_help.text = m_Text;
@@ -157,7 +157,7 @@ namespace Ja2.UI
 			m_IsEntered = false;
 
 			// Destroy the fast help
-			BootstrapManager.instance.fastHelpTextManager!.ReleaseGameObject(this);
+			m_GameState.bootstrapManager!.fastHelpTextManager!.ReleaseGameObject(this);
 		}
 #endregion
 

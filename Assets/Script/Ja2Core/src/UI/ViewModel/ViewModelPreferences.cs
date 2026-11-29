@@ -71,6 +71,11 @@ namespace Ja2.UI.ViewModel
 
 #region Fields
 		/// <summary>
+		/// Game state.
+		/// </summary>
+		private readonly GameStateServiceProvider m_GameState;
+
+		/// <summary>
 		/// Model used.
 		/// </summary>
 		private readonly Models.ModelPreferences m_Model;
@@ -145,7 +150,7 @@ namespace Ja2.UI.ViewModel
 		/// </summary>
 		private async UniTask OnQuit(CancellationToken Token)
 		{
-			DialogManager dialog_manager = BootstrapManager.instance.dialogManager;
+			DialogManager dialog_manager = m_GameState.bootstrapManager!.dialogManager;
 
 			// Create the dialog
 			DialogHandle dialog = dialog_manager.CreateMessageDialog();
@@ -196,10 +201,12 @@ namespace Ja2.UI.ViewModel
 		/// <summary>
 		/// Constructor.
 		/// </summary>
+		/// <param name="GameState">Game state.</param>
 		/// <param name="Model">Model used.</param>
 		/// <param name="PreviewService">Audio preview service.</param>
-		public ViewModelPreferences(Models.ModelPreferences Model, AudioPreviewService PreviewService)
+		public ViewModelPreferences(GameStateServiceProvider GameState, Models.ModelPreferences Model, AudioPreviewService PreviewService)
 		{
+			m_GameState = GameState;
 			m_Model = Model;
 			m_AudioPreviewService = PreviewService;
 

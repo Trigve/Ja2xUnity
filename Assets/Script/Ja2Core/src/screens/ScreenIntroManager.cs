@@ -51,9 +51,9 @@ namespace Ja2
 
 			m_VideoPlayer.targetCamera = m_GameState.activeCamera;
 
-			BootstrapManager.instance.assetRefMockerManager!.StopBatchMode(false);
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(false);
 			// As first, load all the needed assets
-			await BootstrapManager.instance.assetRefMockerManager!.LoadAssetsAsync();
+			await m_GameState.bootstrapManager!.assetRefMockerManager!.LoadAssetsAsync();
 
 			// Play all the clips
 			foreach(VideoClip? it in m_VideoClips)
@@ -100,7 +100,7 @@ namespace Ja2
 		/// <inheritdoc/>
 		protected override void DoAwake()
 		{
-			BootstrapManager.instance.assetRefMockerManager!.StartBatchMode();
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StartBatchMode();
 		}
 #endregion
 	}

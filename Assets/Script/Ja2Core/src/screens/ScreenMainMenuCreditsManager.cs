@@ -168,7 +168,7 @@ namespace Ja2
 			m_NodesShown = new Queue<CreditsDataNodeComponent>();
 
 			// Load all the assets
-			BootstrapManager.instance.assetRefMockerManager!.StopBatchMode(true);
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(true);
 
 			// Get the actual credits data after loading the data
 			m_CreditsData = m_DataComponent!.m_CreditsData;
@@ -405,7 +405,7 @@ namespace Ja2
 		/// <inheritdoc/>
 		protected override void DoAwake()
 		{
-			BootstrapManager.instance.assetRefMockerManager!.StartBatchMode();
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StartBatchMode();
 		}
 #endregion
 	}

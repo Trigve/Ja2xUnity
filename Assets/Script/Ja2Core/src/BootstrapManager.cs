@@ -2,7 +2,6 @@ using System;
 using System.IO;
 
 using UnityEngine;
-using UnityEngine.Assertions;
 
 using ZLinq;
 
@@ -12,7 +11,7 @@ namespace Ja2
 	/// This is the main manager class, that is always present and is responsible for the initialization of the game.
 	/// It is also a singleton, so it could be accessed from other scenes.
 	/// </summary>
-	public sealed class BootstrapManager : MonoBehaviour
+	public sealed class BootstrapManager : MonoBehaviour, IBootstrapManager
 	{
 #region Fields Component
 		/// <summary>
@@ -52,20 +51,6 @@ namespace Ja2
 		private GameScreen? m_InitScreen;
 #endregion
 
-#region Fields Static
-		/// <summary>
-		/// Singleton instance.
-		/// </summary>
-		private static BootstrapManager? m_Instance;
-#endregion
-
-#region Properties Static
-		/// <summary>
-		/// Get the singleton instance.
-		/// </summary>
-		public static BootstrapManager instance => m_Instance!;
-#endregion
-
 #region Properties
 		/// <summary>
 		/// Sound manager.
@@ -91,10 +76,8 @@ namespace Ja2
 #region Messages
 		public void Awake()
 		{
-			// Need to check it explicitly (to avoid using '==' operator)
-			Assert.IsTrue(m_Instance is null);
-
-			m_Instance = this;
+			// Register the bootstrap manager
+			m_GameState.bootstrapManager = this;
 
 			m_AssetRefMocker!.Initialize(m_GameState.assetManager);
 		}
@@ -131,7 +114,7 @@ namespace Ja2
 
 		private void OnDestroy()
 		{
-			m_Instance = null;
+			m_GameState.bootstrapManager = null;
 		}
 #endregion
 

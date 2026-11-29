@@ -48,7 +48,7 @@ namespace Ja2
 		public void Start()
 		{
 			// Load all the assets
-			BootstrapManager.instance.assetRefMockerManager!.StopBatchMode(true);
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(true);
 
 			m_ModelPreferences = new UI.Models.ModelPreferences(m_GameState,
 				m_MainMenuScreen!
@@ -57,13 +57,16 @@ namespace Ja2
 
 			// UI initalization
 			m_GameSettingsView!.Initialize(
-				new UI.ViewModel.ViewModelPreferences(m_ModelPreferences,
+				new UI.ViewModel.ViewModelPreferences(m_GameState,
+					m_ModelPreferences,
 					m_AudioPreviewService
 				)
 			);
 			//
 			m_PreferencesItemsView!.Initialize(
-				new UI.ViewModel.ViewModelPreferencesAllItems(m_ModelPreferences.gameSettings)
+				new UI.ViewModel.ViewModelPreferencesAllItems(m_GameState,
+					m_ModelPreferences.gameSettings
+				)
 			);
 		}
 #endregion
@@ -72,7 +75,7 @@ namespace Ja2
 		/// <inheritdoc/>
 		protected override void DoAwake()
 		{
-			BootstrapManager.instance.assetRefMockerManager!.StartBatchMode();
+			m_GameState.bootstrapManager!.assetRefMockerManager!.StartBatchMode();
 		}
 
 		/// <inheritdoc/>
