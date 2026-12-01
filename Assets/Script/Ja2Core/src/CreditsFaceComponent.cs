@@ -133,7 +133,12 @@ namespace Ja2
 			{
 				// If completed, reset it
 				if(m_BlinkingTask.Value.Status.IsCompleted())
+				{
+					// Get result, so the object could be recycled
+					m_BlinkingTask.Value.Forget();
+
 					m_BlinkingTask = null;
+				}
 				else
 					return;
 			}
