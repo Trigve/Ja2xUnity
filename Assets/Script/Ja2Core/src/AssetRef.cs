@@ -131,8 +131,9 @@ namespace Ja2
 			m_MainAssetPath = m_AssetPath ?? string.Empty;
 			m_SubAssetName = string.Empty;
 
-			// Find if the asset is sub-asset
-			int idx_sub_asset = m_AssetPath.IndexOf('@');
+			// Find if the asset is sub-asset. Need to check for null, because in some specific instance the
+			// string could be null
+			int idx_sub_asset = m_AssetPath?.IndexOf('@') ?? -1;
 			if(idx_sub_asset >= 0)
 			{
 				m_MainAssetPath = m_AssetPath[..(idx_sub_asset)];
