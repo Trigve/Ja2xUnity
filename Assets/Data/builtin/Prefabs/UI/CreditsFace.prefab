@@ -93,6 +93,7 @@ MonoBehaviour:
   m_ImageEyes: {fileID: 3746902289727189330}
   m_SpriteEyes: {fileID: 0}
   m_BlinkDelay: 0
+  m_InfoText: 
 --- !u!114 &2109049285251468213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,6 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cfef53bc27a4d61b1e2e0d2ceafe82a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GameState: {fileID: 11400000, guid: f92ab9efa3d2e7b418acad26b30254d3, type: 2}
+  m_AssetRefs: []
   m_Component: {fileID: 3085192823049688498}
 --- !u!1 &8249945378899190638
 GameObject:

@@ -25,6 +25,12 @@ namespace Ja2
 
 #region Fields Component
 		/// <summary>
+		/// Game state.
+		/// </summary>
+		[SerializeField]
+		private GameStateServiceProvider m_GameState = null!;
+
+		/// <summary>
 		/// All the <see cref="AssetRef"/> associated.
 		/// </summary>
 		[SerializeField]
@@ -60,7 +66,7 @@ namespace Ja2
 		public void Awake()
 		{
 			// Register the mocker
-			GameStateServiceProvider.instance!.bootstrapManager!.assetRefMockerManager!.RegisterAssetRefMocker(this);
+			m_GameState.bootstrapManager!.assetRefMockerManager!.RegisterAssetRefMocker(this);
 
 			DoAwake();
 		}

@@ -244,6 +244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8cc3ed0161f4d44ad693ca95b602b44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GameState: {fileID: 11400000, guid: f92ab9efa3d2e7b418acad26b30254d3, type: 2}
   m_AssetRefs:
   - m_Bundle: '[1507694452]'
     m_AssetPath: splashscreen.mp4

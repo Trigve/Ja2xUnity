@@ -175,6 +175,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d09e77a61f7c44e29d0a66f410f121e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GameState: {fileID: 11400000, guid: f92ab9efa3d2e7b418acad26b30254d3, type: 2}
+  m_AssetRefs: []
   m_Component: {fileID: 7643548790505367906}
 --- !u!114 &1432583104214730154
 MonoBehaviour:

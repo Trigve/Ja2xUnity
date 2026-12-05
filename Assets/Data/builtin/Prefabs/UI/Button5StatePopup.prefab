@@ -295,6 +295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1978a81ad450414eb103b1ec3929ef5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GameState: {fileID: 11400000, guid: f92ab9efa3d2e7b418acad26b30254d3, type: 2}
   m_AssetRefs:
   - m_Bundle: '[1702164613]'
     m_AssetPath: popupbuttons.sti@sprite_1
@@ -496,6 +497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ff0d7a3b74d432ab62bdc43b745e52f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GameState: {fileID: 11400000, guid: f92ab9efa3d2e7b418acad26b30254d3, type: 2}
   m_AssetRefs:
   - m_Bundle: '[3618217556]'
     m_AssetPath: font12arial.asset

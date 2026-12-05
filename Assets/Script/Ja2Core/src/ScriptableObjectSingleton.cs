@@ -34,7 +34,7 @@ namespace Ja2
 		/// <summary>
 		/// Instance.
 		/// </summary>
-		public static T? instance { get; private set; }
+		protected static T? instance { get; private set; }
 #endregion
 
 #region Messages
