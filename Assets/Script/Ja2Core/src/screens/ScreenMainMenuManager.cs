@@ -31,6 +31,12 @@ namespace Ja2
 		/// </summary>
 		[SerializeField]
 		private GameScreen? m_PreferencesScreen;
+
+		/// <summary>
+		/// New game screen.
+		/// </summary>
+		[SerializeField]
+		private GameScreen? m_NewGameScreen;
 #endregion
 
 #region Messages
@@ -75,6 +81,12 @@ namespace Ja2
 		/// <inheritdoc/>
 		public void StartNewGame()
 		{
+			m_GameState.screenManager.SetPendingScreen(m_NewGameScreen!,
+				new GameScreenOptions()
+				{
+					destroyActiveSceen = true
+				}
+			);
 		}
 
 		/// <inheritdoc/>

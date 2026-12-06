@@ -1276,6 +1276,7 @@ MonoBehaviour:
   m_MainMenuView: {fileID: 366978044}
   m_CreditsScreen: {fileID: 11400000, guid: b53358b453c99c5488b594757d280a48, type: 2}
   m_PreferencesScreen: {fileID: 11400000, guid: 3b10027e9027e374b92ce0a92aecd1dd, type: 2}
+  m_NewGameScreen: {fileID: 11400000, guid: b9c010f7615460b4ba5c87f1c2fa54da, type: 2}
 --- !u!4 &1832165900
 Transform:
   m_ObjectHideFlags: 0

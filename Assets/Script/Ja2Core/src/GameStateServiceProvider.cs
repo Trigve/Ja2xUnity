@@ -67,6 +67,15 @@ namespace Ja2
 		public IBootstrapManager? bootstrapManager { get; set; }
 
 		/// <summary>
+		/// Current game session in use.
+		/// </summary>
+		internal GameSession? gameSession
+		{
+			get => m_GameStateImpl.gameSession;
+			set => m_GameStateImpl.gameSession = value;
+		}
+
+		/// <summary>
 		/// Game settings.
 		/// </summary>
 		internal GameSettings gameSettings

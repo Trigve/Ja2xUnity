@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f0e3b93349480e869abaa2f16ba298, type: 3}
+  m_Name: DifficultyHard
+  m_EditorClassIdentifier: 
+  m_Label: Expert
+  m_ConfirmationMessage: You have chosen EXPERT mode. We warned you. Don't blame
+    us if you get shipped back in a body bag. Your choice will affect things throughout
+    the entire course of the game, so choose wisely. Are you sure you want to play
+    in Expert mode?

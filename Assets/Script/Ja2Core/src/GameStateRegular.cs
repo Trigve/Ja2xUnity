@@ -124,6 +124,11 @@ namespace Ja2
 		/// <inheritdoc/>
 		public override string bootstrapScene => m_BootstrapScene;
 
+		/// <summary>
+		/// Current game session in use.
+		/// </summary>
+		internal override GameSession? gameSession { get; set; }
+
 		/// <inheritdoc/>
 		internal override GameSettings gameSettings
 		{

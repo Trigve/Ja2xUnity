@@ -57,6 +57,11 @@ namespace Ja2
 		public abstract string bootstrapScene { get; }
 
 		/// <summary>
+		/// Current game session in use.
+		/// </summary>
+		internal abstract GameSession? gameSession { get; set; }
+
+		/// <summary>
 		/// Game settings.
 		/// </summary>
 		internal abstract GameSettings gameSettings { get; set; }
