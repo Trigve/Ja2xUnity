@@ -82,6 +82,9 @@ namespace Ja2
 						break;
 					}
 				}
+
+				// Avoid leak
+				task.Forget();
 			}
 
 			if(m_NextScreen != null)
