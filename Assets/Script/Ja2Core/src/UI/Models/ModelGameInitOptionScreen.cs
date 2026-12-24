@@ -2,6 +2,8 @@ using System;
 
 using UnityEngine.Assertions;
 
+using Cysharp.Threading.Tasks;
+
 namespace Ja2.UI.Models
 {
 	/// <summary>
@@ -42,7 +44,7 @@ namespace Ja2.UI.Models
 		/// <summary>
 		/// Event raise when the new game shoudl start.
 		/// </summary>
-		public event EventHandler? eventNewGameStart;
+		public event EventHandler<EventArgsNewGame>? eventNewGameStart;
 
 		/// <summary>
 		/// Event raise when the game init option screen should be canceled.
@@ -58,7 +60,7 @@ namespace Ja2.UI.Models
 		/// <param name="DifficultyExtra"></param>
 		/// <param name="GunOption"></param>
 		/// <param name="GameStyle"></param>
-		public void Confirm(AssetGameDifficulty Difficulty, AssetGameDifficultyExtra DifficultyExtra, AssetGunOption GunOption, AssetGameStyle GameStyle)
+		public async UniTask Confirm(AssetGameDifficulty Difficulty, AssetGameDifficultyExtra DifficultyExtra, AssetGunOption GunOption, AssetGameStyle GameStyle)
 		{
 			Assert.IsNull(m_GameState.gameSession);
 
@@ -69,10 +71,15 @@ namespace Ja2.UI.Models
 				GameStyle
 			);
 
+			// Wait for the event processing to end
+			var event_args = new EventArgsNewGame();
+
 			// Raise the event, that new game should start
 			eventNewGameStart?.Invoke(this,
-				EventArgs.Empty
+				event_args
 			);
+
+			await event_args.WaitForDeferralsAsync();
 		}
 
 		/// <summary>

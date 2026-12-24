@@ -1342,6 +1342,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 84ba5341e581816429d7a6ca98c51d2d, type: 2}
   - {fileID: 11400000, guid: e46789ad9bf92df419b7a327efa2d73d, type: 2}
   m_View: {fileID: 1628267176}
+  m_FadeOutDuration: 0.5
 --- !u!4 &1027631569
 Transform:
   m_ObjectHideFlags: 0

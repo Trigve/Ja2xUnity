@@ -4,6 +4,8 @@ using UnityEngine;
 
 using Aspid.MVVM;
 
+using Cysharp.Threading.Tasks;
+
 using NaughtyAttributes;
 
 namespace Ja2
@@ -45,6 +47,12 @@ namespace Ja2
 		/// </summary>
 		[SerializeField]
 		private UI.View.ViewGameInitOptionScreen? m_View;
+
+		/// <summary>
+		/// Fade-out duration.
+		/// </summary>
+		[SerializeField]
+		private float m_FadeOutDuration = 0.5f;
 #endregion
 
 #region Fields
@@ -71,7 +79,7 @@ namespace Ja2
 				)
 			);
 
-			m_Model.eventNewGameStart += OnNewGame;
+			m_Model.eventNewGameStart += async (Sender, Event) => await OnNewGame(Sender, Event);
 			m_Model.eventCancel += OnCancel;
 		}
 #endregion
@@ -91,9 +99,19 @@ namespace Ja2
 		/// </summary>
 		/// <param name="Sender">Sender object.</param>
 		/// <param name="Event">Event.</param>
-		private void OnNewGame(object? Sender, EventArgs Event)
+		private async UniTask OnNewGame(object? Sender, EventArgsNewGame Event)
 		{
+			Deferral deferral = Event.GetDeferral();
 
+			try
+			{
+				// Wait till the fade-out is completed
+				await m_GameState.bootstrapManager!.FadeOut(m_FadeOutDuration);
+			}
+			finally
+			{
+				deferral.Complete();
+			}
 		}
 
 		/// <summary>
