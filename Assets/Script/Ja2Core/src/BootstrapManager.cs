@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 
+using Cysharp.Threading.Tasks;
+
 using UnityEngine;
 
 using ZLinq;
@@ -43,6 +45,12 @@ namespace Ja2
 		/// </summary>
 		[SerializeField]
 		private UI.DialogManager m_DialogManager = null!;
+
+		/// <summary>
+		/// Component responsible for fading.
+		/// </summary>
+		[SerializeField]
+		private ScreenFadeManager m_FadingManager = null!;
 
 		/// <summary>
 		/// Init screen to run.
@@ -115,6 +123,35 @@ namespace Ja2
 		private void OnDestroy()
 		{
 			m_GameState.bootstrapManager = null;
+		}
+#endregion
+
+#region Methods Public
+		/// <inheritdoc/>
+		public async UniTask FadeOut(float Duration)
+		{
+			m_FadingManager.FadeOutStart();
+			float cur_time = 0;
+
+			while(cur_time < Duration)
+			{
+				m_FadingManager.UpdateAlpha(cur_time / Duration);
+
+				// Wait for the next frame
+				await UniTask.Yield();
+
+				cur_time += Time.deltaTime;
+			}
+			// Set to fully opaque to be sure
+			m_FadingManager.UpdateAlpha(1);
+
+			m_FadingManager.FadeOutStop();
+		}
+
+		/// <inheritdoc/>
+		public void DisableFadeOut()
+		{
+			m_FadingManager.Disable();
 		}
 #endregion
 

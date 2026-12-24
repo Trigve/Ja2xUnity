@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+
 namespace Ja2
 {
 	/// <summary>
@@ -25,6 +27,20 @@ namespace Ja2
 		/// Dialog manager.
 		/// </summary>
 		public UI.DialogManager dialogManager  { get; }
+#endregion
+
+#region Methods Public
+		/// <summary>
+		/// Start the fade-out task.
+		/// </summary>
+		/// <param name="Duration">Fade-out duration.</param>
+		/// <returns>Task instance.</returns>
+		public UniTask FadeOut(float Duration);
+
+		/// <summary>
+		/// Disable the fade-out effect.
+		/// </summary>
+		public void DisableFadeOut();
 #endregion
 	}
 }
