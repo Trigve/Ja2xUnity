@@ -189,6 +189,7 @@ namespace Ja2
 
 			eventStart = null;
 			eventUpdate = null;
+			gameSession = null;
 		}
 #endregion
 
