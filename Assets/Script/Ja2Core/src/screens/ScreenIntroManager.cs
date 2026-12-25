@@ -16,7 +16,6 @@ namespace Ja2
 	/// <summary>
 	/// Intro screen game manager.
 	/// </summary>
-	[HistoricName("INTRO_SCREEN")]
 	public sealed class ScreenIntroManager : SceneManagerSingleton
 	{
 #region Fields Component
@@ -63,6 +62,14 @@ namespace Ja2
 			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(false);
 			// As first, load all the needed assets
 			await m_GameState.bootstrapManager!.assetRefMockerManager!.LoadAssetsAsync();
+
+			// Wait for the scene loading to finish, otherwise there could be old screen shown in split second while
+			// the fade-out is being disabled
+			while(m_GameState.screenManager.isSceneLoading)
+				await UniTask.Yield(cts.Token);
+
+			// Disable fade-out screen, if active
+			m_GameState.bootstrapManager.DisableFadeOut();
 
 			// Play all the clips
 			foreach(VideoClip? it in m_VideoClips)
