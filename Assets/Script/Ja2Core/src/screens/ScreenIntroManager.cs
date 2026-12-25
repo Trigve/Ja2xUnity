@@ -7,6 +7,8 @@ using UnityEngine.Video;
 
 using Cysharp.Threading.Tasks;
 
+using NaughtyAttributes;
+
 using Ja2.Extensions.UnityComponentAsync;
 
 namespace Ja2
@@ -29,6 +31,13 @@ namespace Ja2
 		/// </summary>
 		[SerializeField]
 		private VideoClip?[] m_VideoClips = Array.Empty<VideoClip>();
+
+		/// <summary>
+		/// Audio source for the video playback.
+		/// </summary>
+		[Label("Audio source for the video player")]
+		[SerializeField]
+		private AudioSource m_AudioSource = null!;
 
 		/// <summary>
 		/// Next screen to run.
@@ -62,9 +71,14 @@ namespace Ja2
 					break;
 
 				Assert.IsNotNull(it);
+				Assert.IsTrue(it!.audioTrackCount == 1);
 
 				// Load the clip
 				m_VideoPlayer.clip = it;
+				// Set the audio source
+				m_VideoPlayer.SetTargetAudioSource(0,
+					m_AudioSource
+				);
 
 				await m_VideoPlayer.PrepareAsync(cts.Token);
 

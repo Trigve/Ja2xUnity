@@ -181,6 +181,11 @@ VideoPlayer:
   m_CorrespondingSourceObject: {fileID: 9174612328239888633, guid: a5ba4e15fe7733240b6f7be46a0725a9, type: 3}
   m_PrefabInstance: {fileID: 557628144}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &557628146 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 5445203434804822282, guid: a5ba4e15fe7733240b6f7be46a0725a9, type: 3}
+  m_PrefabInstance: {fileID: 557628144}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &574964786
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,6 +221,7 @@ MonoBehaviour:
   m_VideoClips:
   - {fileID: 0}
   - {fileID: 0}
+  m_AudioSource: {fileID: 557628146}
   m_NextScreen: {fileID: 11400000, guid: 3ee40f131a333524fb3f6ad2c2991295, type: 2}
 --- !u!4 &574964788
 Transform:
