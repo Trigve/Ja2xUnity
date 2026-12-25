@@ -140,7 +140,7 @@ namespace Ja2
 				// Wait for the next frame
 				await UniTask.Yield();
 
-				cur_time += Time.deltaTime;
+				cur_time += Time.unscaledDeltaTime;
 			}
 			// Set to fully opaque to be sure
 			m_FadingManager.UpdateAlpha(1);
