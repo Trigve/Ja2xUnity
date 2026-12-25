@@ -53,6 +53,8 @@ namespace Ja2
 #endregion
 
 #region Messages
+		// ReSharper disable once UnusedMember.Global
+		// ReSharper disable once Unity.IncorrectMethodSignature
 		public async UniTaskVoid Start()
 		{
 			m_VideoPlayer.targetCamera = m_GameState.activeCamera;
