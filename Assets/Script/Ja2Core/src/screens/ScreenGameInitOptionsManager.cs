@@ -53,6 +53,12 @@ namespace Ja2
 		/// </summary>
 		[SerializeField]
 		private float m_FadeOutDuration = 0.5f;
+
+		/// <summary>
+		/// Next screen.
+		/// </summary>
+		[SerializeField]
+		private GameScreen m_ScreenNext = null!;
 #endregion
 
 #region Fields
@@ -107,6 +113,17 @@ namespace Ja2
 			{
 				// Wait till the fade-out is completed
 				await m_GameState.bootstrapManager!.FadeOut(m_FadeOutDuration);
+
+				// Stop all music
+				m_GameState.bootstrapManager.soundManager.StopAllMusic(0.01f);
+
+				// Go to the next screen
+				m_GameState.screenManager.SetPendingScreen(m_ScreenNext,
+					new GameScreenOptions()
+					{
+						destroyActiveSceen = true
+					}
+				);
 			}
 			finally
 			{
