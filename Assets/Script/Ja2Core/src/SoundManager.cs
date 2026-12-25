@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 
+using Cysharp.Threading.Tasks;
+
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Audio;
@@ -141,6 +143,15 @@ namespace Ja2
 				Source.Play();
 			}
 		}
+
+		/// <summary>
+		/// Stops all the music.
+		/// </summary>
+		/// <param name="FadeOutTime">Fade-out time. If 0, no fadeout is done. Used to avoid popping.</param>
+		public void StopAllMusic(float FadeOutTime = 0f)
+		{
+			StopMusicAsync(FadeOutTime).Forget();
+		}
 #endregion
 
 #region Methods Private Static
@@ -177,6 +188,54 @@ namespace Ja2
 			AudioGroup.audioMixer.SetFloat(Parameter,
 				OptionValue.GetValue<float>()
 			);
+		}
+#endregion
+
+#region Methods Private
+		/// <summary>
+		/// Stop the music with fading out.
+		/// </summary>
+		/// <param name="FadeOutTime">Fade-out time.</param>
+		private async UniTaskVoid StopMusicAsync(float FadeOutTime)
+		{
+			float cur_time = 0;
+
+			// Store the old music volume, as it would be restored at the end
+			m_MusicAudioGroup!.audioMixer.GetFloat(ParameterMusicVolume,
+				out float old_music_volume_db
+			);
+
+			// Linear value
+			float old_music_volume_lin = DecibelToLinear(old_music_volume_db);
+
+			// Adjust the volume gradually
+			while(cur_time < FadeOutTime)
+			{
+				m_MusicAudioGroup!.audioMixer.SetFloat(ParameterMusicVolume,
+					LinearToDecibel(
+						Mathf.Lerp(0,
+							old_music_volume_lin,
+							1 - (cur_time / FadeOutTime)
+						)
+					)
+				);
+
+				await UniTask.Yield();
+
+				cur_time += Time.unscaledDeltaTime;
+			}
+
+			// Stop all audio sources
+			foreach(AudioSource it in m_MusicAudioSources!)
+				it.Stop();
+
+			m_MusicAudioSources.Clear();
+
+			// Restore the old volume
+			m_MusicAudioGroup!.audioMixer.SetFloat(ParameterMusicVolume,
+				old_music_volume_db
+			);
+
 		}
 #endregion
 
