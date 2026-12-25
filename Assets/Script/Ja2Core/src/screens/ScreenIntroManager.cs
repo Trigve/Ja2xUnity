@@ -55,8 +55,6 @@ namespace Ja2
 #region Messages
 		public async UniTaskVoid Start()
 		{
-			var cts = new CancellationTokenSource();
-
 			m_VideoPlayer.targetCamera = m_GameState.activeCamera;
 
 			m_GameState.bootstrapManager!.assetRefMockerManager!.StopBatchMode(false);
@@ -66,16 +64,18 @@ namespace Ja2
 			// Wait for the scene loading to finish, otherwise there could be old screen shown in split second while
 			// the fade-out is being disabled
 			while(m_GameState.screenManager.isSceneLoading)
-				await UniTask.Yield(cts.Token);
+				await UniTask.Yield();
 
 			// Disable fade-out screen, if active
 			m_GameState.bootstrapManager.DisableFadeOut();
 
+			// Skip remaining videos
+			var skip_remaining = false;
+
 			// Play all the clips
 			foreach(VideoClip? it in m_VideoClips)
 			{
-				if(cts.IsCancellationRequested)
-					break;
+				var cts = new CancellationTokenSource();
 
 				Assert.IsNotNull(it);
 				Assert.IsTrue(it!.audioTrackCount == 1);
@@ -95,17 +95,26 @@ namespace Ja2
 					// Wait to be able to check for any input
 					await UniTask.Yield();
 
-					if(m_GameState.inputManager.inputReceived)
+					// Video skipping
+					if(m_GameState.inputManager.IsKeyDown(KeyCode.Escape) || m_GameState.inputManager.IsKeyDown(KeyCode.Space) ||  m_GameState.inputManager.isMouseButtonLeftDown || m_GameState.inputManager.isMouseButtonRightDown)
 					{
 						m_VideoPlayer.Stop();
 
 						cts.Cancel();
+
+						// Skip all the videos
+						if(m_GameState.inputManager.IsKeyDown(KeyCode.Escape))
+							skip_remaining = true;
+
 						break;
 					}
 				}
 
 				// Avoid leak
 				task.Forget();
+
+				if(skip_remaining)
+					break;
 			}
 
 			if(m_NextScreen != null)
