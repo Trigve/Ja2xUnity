@@ -47,6 +47,13 @@ namespace Ja2
 		private CancellationToken m_CancellationToken;
 #endregion
 
+#region Properties
+		/// <summary>
+		/// Returns true, if there is scene loading in progress. Otherwise, false.
+		/// </summary>
+		public bool isSceneLoading { get; private set; }
+#endregion
+
 #region Events
 		/// <summary>
 		/// Event called after the screen has been loaded.
@@ -166,6 +173,8 @@ namespace Ja2
 		/// <param name="NewScreen">New screen.</param>
 		private async UniTaskVoid ChangeScreenAsync(GameScreenData NewScreen)
 		{
+			isSceneLoading = true;
+
 			Scene current_scene = SceneManager.GetActiveScene();
 
 			// Load the new scene
@@ -190,6 +199,8 @@ namespace Ja2
 			eventScreenLoaded?.Invoke();
 
 			m_Task = null;
+
+			isSceneLoading = false;
 		}
 #endregion
 
